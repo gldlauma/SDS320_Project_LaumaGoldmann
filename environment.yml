@@ -37,14 +37,18 @@ dependencies:
   - s3fs
   - awscli
   - pystac-client
+  - odc-stac          # loads Sentinel-2 scenes in sentinel_data_preparation.ipynb
   - planetary-computer
+
+  # PyTorch from conda-forge (not pip): a pip torch brings its own OpenMP library, which clashes with
+  # conda's on macOS and crashes the kernel
+  - pytorch>=2.10
+  - torchvision
 
   # Use Pip for the GeoAI and specific rendering tools
   - pip:
     - geoai-py
-    - torch
     - torchgeo
-    - torchvision
     - segment-geospatial
     - folium
     - leafmap

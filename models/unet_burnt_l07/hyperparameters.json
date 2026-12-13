@@ -1,0 +1,14 @@
+{
+  "architecture": "unet",
+  "encoder_name": "resnet34",
+  "encoder_weights": "imagenet",
+  "num_channels": 3,
+  "num_classes": 2,
+  "batch_size": 8,
+  "num_epochs": 100,
+  "learning_rate": 0.0001,
+  "val_split": 0.2,
+  "n_tiles": 1428,
+  "tile_size": 512,
+  "stride": 256
+}
