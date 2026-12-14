@@ -10,7 +10,6 @@
 # data/ : ignore everything, then allow only the user-created files
 # ---------------------------------------------------------------------------------------------
 **/data/*
-!**/data/README.md
 # AOI outlines (hand-chosen)
 !**/data/aois.gpkg
 # hand-labelled burnt-area polygons ({aoi}_labels_burnt.gpkg)
