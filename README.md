@@ -85,7 +85,6 @@ gdalwarp -t_srs EPSG:32630 -tr 0.35 0.35 -tap -r bilinear \
 
 ## Setup
 
-The environment was set up on 14.09.2026 with the help of Elias.
 
 ```bash
 conda env create -f environment.yml
