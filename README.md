@@ -10,13 +10,13 @@ burn map.
 
 | | IoU | F1 | Precision | Recall |
 |---|---|---|---|---|
-| Validation (random tiles of the training area) | 0.931 | 0.951 | 0.967 | 0.958 |
-| **Test** (held-out 20 % strip of each AOI) | **0.826** | 0.870 | 0.885 | 0.907 |
-| Whole scene vs Sentinel-2 dNBR > 0.27 (20 m) | 0.857 | 0.922 | 0.918 | 0.926 |
-| Whole scene vs Sentinel-2 dNBR > 0.1 (20 m) | 0.645 | 0.783 | 0.840 | 0.798 |
+| Validation (random tiles of the training area) | 0.947 | 0.962 | 0.981 | 0.964 |
+| **Test** (held-out 20 % strip of each AOI) | **0.830** | 0.873 | 0.897 | 0.899 |
+| Whole scene vs Sentinel-2 dNBR > 0.27 (20 m) | 0.862 | 0.925 | 0.918 | 0.934 |
+| Whole scene vs Sentinel-2 dNBR > 0.1 (20 m) | 0.653 | 0.790 | 0.839 | 0.803 |
 
 All scores are computed the way geoai computes them (mean over the two classes, burnt and not burnt). Burnt area over the
-14 030 ha compared: **4 531 ha** in the U-Net map vs **4 377 ha** in the Sentinel-2 map (dNBR > 0.27).
+14 030 ha compared: **4 698 ha** in the U-Net map vs **4 377 ha** in the Sentinel-2 map (dNBR > 0.27).
 
 ![U-Net map vs Sentinel-2 dNBR](results/l07/figures/H_scene_vs_s2.png)
 
@@ -39,7 +39,7 @@ polygons (`class` = 2); it is not used.
 from the training area, so no training tile overlaps the test strip.
 
 **Model:** U-Net with a ResNet34 encoder pre-trained on ImageNet, 2 classes, 512 × 512 px tiles with 50 % overlap,
-batch size 8, learning rate 0.0001, 50 epochs (lesson: 0.001 and 20 epochs; 0.001 was unstable on this data).
+batch size 8, learning rate 0.0001, 100 epochs (lesson: 0.001 and 20 epochs; 0.001 was unstable on this data).
 
 ## Repository structure
 
@@ -68,7 +68,7 @@ too large and can be recreated.
 | AOI clips (`data/aois/*.tif`) | Run `vantor_data_preparation.ipynb` (reads the images over the internet). |
 | Sentinel-2 dNBR (`data/sentinel2/`) | Run `sentinel_data_preparation.ipynb` (internet, no account needed). |
 | Tiles, predictions, scene pieces | Created by `semanticsegmentation.ipynb`. |
-| Model weights (`*.pth`, ~100 MB each) | Set `RETRAIN = True` in the setup cell of `semanticsegmentation.ipynb` and run it. Training took about 15 minutes on an NVIDIA RTX 5090 (GPU strongly recommended). |
+| Model weights (`*.pth`, ~100 MB each) | Set `RETRAIN = True` in the setup cell of `semanticsegmentation.ipynb` and run it. Training took about 32 minutes on an NVIDIA RTX 5090 (GPU strongly recommended). |
 | Whole post-fire scene for step 3.9 | See below. |
 
 **Whole post-fire scene (step 3.9).** Download the post-fire image (3.6 GB) and reproject it to the same pixel grid as
@@ -84,7 +84,6 @@ gdalwarp -t_srs EPSG:32630 -tr 0.35 0.35 -tap -r bilinear \
 ```
 
 ## Setup
-
 
 ```bash
 conda env create -f environment.yml
